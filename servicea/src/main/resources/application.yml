@@ -1,5 +1,21 @@
+#eureka:
+#  client:
+#    serviceUrl:
+#      defaultZone: http://localhost:8761/eureka/
+
 spring:
   application:
-    name: servicea
+    name: SERVICEA
 server:
-  port: 8081
+  port: 8084
+
+# Eureka Client Configuration (on your services)
+eureka:
+  instance:
+    lease-renewal-interval-in-seconds: 10  # Heartbeat every 10s (default 30s)
+    lease-expiration-duration-in-seconds: 30  # Expire if no heartbeat for 30s (default 90s)
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 10  # Fetch registry every 10s (default 30s)
+    initial-instance-info-replication-interval-seconds: 10
